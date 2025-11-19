@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+Dockerfile
+.dockerignore
+.git
+.gitignore
+logs
+tmp
+tests
+.env
+.DS_Store
+docker-compose.yml
+nginx

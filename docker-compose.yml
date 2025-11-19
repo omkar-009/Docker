@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: node-app
+    ports:
+      - "3000"
+    env_file:
+      - ./app/.env
+    restart: always
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: nginx-loadbalancer
+    ports:
+      - "80:80"
+    depends_on:
+      - app
+    restart: always
